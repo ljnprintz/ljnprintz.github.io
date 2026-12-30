@@ -15,17 +15,21 @@ h1{font-size:clamp(2.2rem,7vw,4rem);text-shadow:4px 4px 0 #a84300;margin-bottom:
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 article{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 article>img,.empty{width:100%;aspect-ratio:1;object-fit:cover}.empty{display:grid;place-items:center;border:2px dashed #6b4a2c;color:var(--muted)}
-.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#000}.gallery img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:contain;scroll-snap-align:start}.swipe{color:var(--o);font-weight:600;text-align:center;padding-top:8px}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:radial-gradient(#3d3027,#120e0c)}.slide{flex:0 0 100%;aspect-ratio:1;position:relative;scroll-snap-align:start}.slide img,.slide canvas{width:100%;height:100%;object-fit:contain;display:block}.slide span{position:absolute;left:10px;top:10px;background:var(--o);color:#160d04;font-weight:600;font-size:12px;border-radius:6px;padding:2px 8px}.swipe{display:flex;justify-content:space-between;align-items:center;color:var(--o);font-weight:600;padding:8px 10px 0}.swipe button{font-size:22px;line-height:1;width:38px;height:34px;border-radius:8px;border:1px solid var(--o);background:none;color:var(--o);cursor:pointer}
+.pick{display:block;margin-top:10px;color:var(--muted)}.pick select{display:block;width:100%;margin:4px 0 0}
 .info{padding:14px}.info p{color:var(--muted)}
 .sizes img{width:100%;border-radius:12px}table{width:100%;border-collapse:collapse;margin-top:12px}td{padding:9px 0;border-bottom:1px solid #3a2d22}td:last-child{text-align:right;color:var(--o);font-weight:600}
 nav{display:flex;gap:20px;justify-content:center;padding:12px}nav a{color:var(--o);font-weight:600}.sizes h3{margin:28px 0 12px}select{font:inherit;padding:8px;border-radius:8px;background:var(--card);color:var(--text);margin:12px 0}
 #stage{position:relative;height:420px;border-radius:12px;overflow:hidden;background:url(images/table.jpg) center bottom/cover}#ruler{position:absolute;pointer-events:none;filter:drop-shadow(0 3px 2px #0007)}#ruler svg{display:block;overflow:visible}
 #view{position:relative;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}#shadow,#tags span{position:absolute;pointer-events:none}#shadow{height:8px;border-radius:50%;background:#2a120099;filter:blur(4px)}#tags span{transform:translateX(-50%);background:#160d04e6;color:#fff;border-radius:6px;padding:2px 6px;font:600 clamp(10px,2.8vw,14px)/1.3 Inter,sans-serif;text-align:center;white-space:nowrap}#tags .cost{color:var(--o);font-weight:900}.price{font-size:1.4rem!important}
 .box{height:130px;display:flex;align-items:flex-end;justify-content:center;padding-top:10px}.box i{display:block;border:6px solid #eee;border-radius:10px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0 0/14px 14px var(--c,#c8192c)}.price{font:900 1.8rem Montserrat,sans-serif;color:var(--o)!important}
+.rev{max-width:520px}.rev label{display:block;margin-bottom:10px}.rev input,.rev select,.rev textarea{display:block;width:100%;font:inherit;margin:4px 0 0;padding:8px;border-radius:8px;border:1px solid #6b4a2c;background:var(--card);color:var(--text)}.rev p{color:var(--muted);margin-top:10px}
+nav a{border:1px solid var(--o);border-radius:30px;padding:8px 18px;text-decoration:none}nav a.on{background:var(--o);color:#160d04}nav{flex-wrap:wrap;gap:10px!important}#filters,[hidden]{display:none!important}
+nav{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px!important;max-width:1040px;margin:auto;padding:18px!important}nav a{display:grid;place-items:center;min-height:110px;padding:12px!important;text-align:center;border:3px solid var(--o)!important;border-radius:14px!important;background:var(--card);font:900 1.4rem/1.2 Montserrat,Arial,sans-serif}nav a:last-child:nth-child(odd){grid-column:auto}@media(max-width:500px){nav{grid-template-columns:1fr 1fr}nav a:first-child{grid-column:1/-1}}
 footer{color:var(--muted);margin-top:30px}a:focus-visible,button:focus-visible{outline:3px solid #fff}
 </style></head><body>
 <header><div><h1>Toys and QR stands, made to order</h1><p>Fidget toys, flexi animals and custom QR code stands from Chatsworth, Durban.</p><a class="btn" data-msg="Hi Liam, I would like a quote.">WhatsApp 065 851 0267</a></div><div><img src="images/logo.jpg" alt="LJN PRINTZ logo"></div></header>
-<nav><a href="#qr">QR stands</a><a href="#toys">Toys and more</a></nav>
+<nav><a href="#main">Home</a><a href="#toys">Toys</a><a href="#home-accessories">Home accessories</a><a href="#qr">QR stands</a><a href="#reviews">Reviews</a></nav>
 <main>
 <section class="sizes" id="qr"><h2>QR code stands</h2><p>Link your stand to WhatsApp, Facebook, reviews, your website or Wi-Fi, and add a short line of your own text. Each one has a white border.</p>
 <p><label>Choose a colour <select id="colour"><option>Red</option><option>Yellow</option><option>Blue</option><option>Black</option><option>Green</option></select></label></p>
@@ -33,8 +37,15 @@ footer{color:var(--muted);margin-top:30px}a:focus-visible,button:focus-visible{o
 <div id="stage"><canvas id="view" role="img" aria-label="QR code stands on a wooden table with a ruler, names and prices"></canvas><div id="ruler"></div><div id="tags"></div></div>
 <p style="font:900 clamp(1.3rem,5vw,1.8rem)/1.3 Montserrat,Arial,sans-serif;color:var(--o);text-align:center;margin:16px 0">Drag to turn the stands. The ruler is in centimetres, to the same scale.</p><p id="info"></p><a class="btn" id="buy" target="_blank">Order on WhatsApp</a>
 <h3>A real printed stand</h3><img src="images/qr-two.jpg" alt="Two printed QR stands on a desk"></section>
-<h2 id="toys">Toys and more</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div><p style="font:900 clamp(1.3rem,5vw,1.8rem)/1.3 Montserrat,Arial,sans-serif;color:var(--o);text-align:center;margin:28px 0">More products coming soon</p>
+<section id="toypage" hidden><h2>Toys</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div><p style="font:900 clamp(1.3rem,5vw,1.8rem)/1.3 Montserrat,Arial,sans-serif;color:var(--o);text-align:center;margin:28px 0">More products coming soon</p></section>
 <h2>How to order</h2><p>Send a WhatsApp with the product, colour and quantity. For a QR stand, include your link and size. Liam replies with the price and details.</p>
+<section id="reviews"><h2>Reviews</h2><div class="grid" id="revlist"></div>
+<h3 style="margin:28px 0 12px">Leave a review</h3>
+<div class="rev"><label>Your name<input id="rname" autocomplete="name"></label>
+<label>Rating<select id="rstars"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
+<label>Your review<textarea id="rtext" rows="4"></textarea></label>
+<a class="btn" id="rsend" target="_blank">Send review on WhatsApp</a><p>Your review goes to Liam on WhatsApp and can then be added to this page.</p></div></section>
+<section id="homepage" hidden><h2>Home accessories</h2><p>Modern pieces for around your home.</p><br><div class="grid" id="homegrid"></div></section>
 </main>
 <footer>LJN PRINTZ · Liam Naidoo · Chatsworth, Durban · 065 851 0267</footer>
 <script src="products.js"></script>
@@ -42,16 +53,59 @@ footer{color:var(--muted);margin-top:30px}a:focus-visible,button:focus-visible{o
 const wa=m=>"https://wa.me/27658510267?text="+encodeURIComponent(m);
 document.querySelectorAll("[data-msg]").forEach(a=>{a.href=wa(a.dataset.msg);a.target="_blank"});
 function media(p){
- const f=[].concat(p.photo).filter(Boolean);
- if(!f.length)return '<div class="empty">Photo coming soon</div>';
- if(f.length==1)return `<img src="${f[0]}" alt="${p.name}" loading="lazy">`;
- return `<div class="gallery">${f.map((s,i)=>`<img src="${s}" alt="${p.name}, photo ${i+1}">`).join("")}</div><p class="swipe">Swipe or scroll for ${f.length} photos →</p>`;
+ const s=[].concat(p.photo).filter(Boolean).map((f,i)=>`<div class="slide"><img src="${f}" alt="${p.name}, photo ${i+1}"></div>`);
+ if(p.model)s.unshift(`<div class="slide"><canvas class="m3d" data-model="${p.model}" width="600" height="600" role="img" aria-label="Turning 3D model of ${p.name}"></canvas><span>3D model</span></div>`);
+ if(!s.length)return '<div class="empty">Photo coming soon</div>';
+ return `<div class="gallery">${s.join("")}</div>`+(s.length>1?`<div class="swipe"><button aria-label="Previous" onclick="step(this,-1)">‹</button>Swipe for ${p.model?"photos":"more"}<button aria-label="Next" onclick="step(this,1)">›</button></div>`:"");
+}
+function step(b,d){const g=b.parentNode.previousElementSibling;g.scrollBy({left:d*g.clientWidth,behavior:"smooth"})}
+const chosen={};
+const priceOf=n=>{const p=PRODUCTS.find(x=>x.name==n);return (p.prices&&p.prices[chosen[n]])||p.price};
+const order=n=>{const p=PRODUCTS.find(x=>x.name==n),r=p.prices&&p.prices[chosen[n]];return wa("Hi Liam, I'm interested in: "+n+(chosen[n]?" in "+chosen[n]:"")+(r?" ("+r+")":""))};
+function choose(el){
+ const card=el.closest("article"),m=card.querySelector(".m3d"),g=card.querySelector(".gallery");
+ chosen[el.dataset.name]=el.value;card.querySelector("a.btn").href=order(el.dataset.name);card.querySelector(".pr").textContent=priceOf(el.dataset.name)||"Ask for price";
+ if(m){m.dataset.colour=el.value;delete m.dataset.done;g.scrollTo({left:0,behavior:"smooth"})}
 }
 function show(c){
- grid.innerHTML=PRODUCTS.filter(p=>c=="All"||p.category==c).map(p=>`<article>${media(p)}<div class="info"><h3>${p.name}</h3><p>${p.price||"Ask for price"}</p><a class="btn" target="_blank" href="${wa("Hi Liam, I'm interested in: "+p.name)}">Order on WhatsApp</a></div></article>`).join("");
+ grid.innerHTML=PRODUCTS.filter(p=>c=="All"||p.category==c).map(p=>`<article>${media(p)}<div class="info"><h3>${p.name}</h3><p class="pr">${(p.prices&&p.prices[chosen[p.name]])||p.price||"Ask for price"}</p><label class="pick">Colour <select onchange="choose(this)" data-name="${p.name}"><option value="">Pick a colour</option>${(p.colours||(p.prices?Object.keys(p.prices):Object.keys(COLOURS))).map(c=>`<option${chosen[p.name]==c?" selected":""}>${c}</option>`).join("")}</select></label><a class="btn" target="_blank" href="${order(p.name)}">Order on WhatsApp</a></div></article>`).join("");
+ grid.querySelectorAll("select").forEach(choose);
  [...filters.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent==c));
 }
 ["All",...new Set(PRODUCTS.map(p=>p.category))].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>show(c);filters.append(b)});
 show("All");
 </script>
-<script src="models.js"></script><script src="viewer.js"></script></body></html>
+<script src="toymodels.js"></script><script src="toy3d.js"></script>
+<script src="models.js"></script><script src="viewer.js"></script><script src="reviews.js"></script>
+<script>
+(()=>{
+const list=document.getElementById("revlist");
+if(!REVIEWS.length)list.innerHTML="<p>No reviews yet. Be the first to leave one.</p>";
+REVIEWS.forEach(v=>{const a=document.createElement("article"),d=document.createElement("div");d.className="info";
+ [["h3","★".repeat(v.stars)],["p",v.text],["p",v.name]].forEach(([t,x])=>{const e=document.createElement(t);e.textContent=x;d.append(e)});a.append(d);list.append(a)});
+rsend.onclick=e=>{
+ if(!rtext.value.trim()){e.preventDefault();rtext.focus();rtext.placeholder="Please write your review first";return}
+ rsend.href=wa(`Hi Liam, here is my review (${rstars.value}/5): ${rtext.value.trim()} - ${rname.value.trim()||"Anonymous"}. You may show it on your website.`);
+};
+rsend.href=wa("Hi Liam, I'd like to leave a review.");
+})();
+</script>
+<script>
+(()=>{
+ show("Home accessories");
+ homegrid.innerHTML=grid.innerHTML||"<p>Home accessories are coming soon.</p>";
+ show("Toys");
+ const main=document.querySelector("main"),head=document.querySelector("header"),pages={"#toys":"toypage","#home-accessories":"homepage"};
+ function route(){
+  const page=pages[location.hash];
+  [...main.children].forEach(el=>el.hidden=page?el.id!=page:el.id=="toypage"||el.id=="homepage");
+  head.hidden=!!page;
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==(location.hash||"#main")));
+  dispatchEvent(new Event("resize"));
+  const target=!page&&location.hash!="#main"&&location.hash&&document.getElementById(location.hash.slice(1));
+  if(target)target.scrollIntoView();else scrollTo(0,0);
+ }
+ addEventListener("hashchange",route);route();
+})();
+</script>
+</body></html>

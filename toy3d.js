@@ -23,7 +23,7 @@ function mesh(k){
  }
  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return cache[k]=[b,d.length/6];
 }
-const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const still=false;
 function frame(t){
  document.querySelectorAll(".m3d").forEach(c=>{
   const r=c.getBoundingClientRect(),box=c.closest(".gallery").getBoundingClientRect();
